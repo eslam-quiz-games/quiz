@@ -1,0 +1,48 @@
+name: Build Android APK
+on:
+  workflow_dispatch:
+  push:
+    paths: ['index.html','sw.js','manifest.webmanifest','.github/workflows/apk.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Prepare web app
+        run: |
+          mkdir www
+          cp index.html manifest.webmanifest sw.js icon.svg www/
+      - name: Create Capacitor Android project
+        run: |
+          npm init -y
+          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npx cap init "أسئلة وتحديات" com.eslam.quizgame --web-dir www
+          npx cap add android
+          npx cap sync android
+      - name: App icons
+        run: |
+          base64 -d icon512.b64 > icon512.png
+          R=android/app/src/main/res
+          rm -rf $R/mipmap-anydpi-v26
+          for p in "mdpi 48" "hdpi 72" "xhdpi 96" "xxhdpi 144" "xxxhdpi 192"; do
+            set -- $p
+            for n in ic_launcher ic_launcher_round ic_launcher_foreground; do
+              convert icon512.png -resize $2x$2 $R/mipmap-$1/$n.png
+            done
+          done
+      - name: Build debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk quiz.apk
+          gh release delete latest -y --cleanup-tag || true
+          gh release create latest quiz.apk --title "أسئلة وتحديات (APK)" --notes "Android APK build ${{ github.run_number }}"

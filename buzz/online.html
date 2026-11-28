@@ -370,7 +370,7 @@ function dropConn(c){if(c._i==null||!H)return;const i=c._i;c._i=null;
 if(H.ph==="lobby"){H.pl.splice(i,1);conns.splice(i,1);conns.forEach((x,k)=>{if(x){x._i=k;x.send({t:"you",i:k})}});bcast();return}
 H.pl[i].on=0;H.pl[i].lock=1;
 if(H.ph==="answer"&&H.who===i)hAns(i,-1);else if(H.ph==="open"&&H.pl.every(p=>p.lock))hExplode("ماحدش عرف!");else bcast()}
-function mkSnap(x){return Object.assign({t:"st",seq:++seq,ph:H.ph,code:H.code,pl:H.pl.map(p=>({n:p.n,av:p.av,sc:p.sc,lock:p.lock,on:p.on})),cfg:OS,q:H.q?{x:H.q[0],cat:H.q[5],i:H.i,tot:H.qs.length,bomb:H.bomb}:null,ops:H.ops?H.ops.map(o=>o[0]):null,who:H.who,F:H.F,rem:H.ph==="open"?H.fuse:H.ph==="answer"?H.ans:0,msg:H.msg||""},x||{})}
+function mkSnap(x){return Object.assign({t:"st",seq:++seq,ph:H.ph,code:H.code,pl:H.pl.map(p=>({n:p.n,av:p.av,sc:p.sc,lock:p.lock,on:p.on})),cfg:OS,q:H.q?{x:H.q[0],cat:H.q[5],i:H.i,tot:H.qs.length,bomb:H.bomb}:null,ops:H.ops?H.ops.map(o=>o[0]):null,who:H.who,F:H.F,rem:H.ph==="open"?H.fuse:H.ph==="answer"?H.ans:0,msg:H.msg||"",fz:H.fuse},x||{})}
 function bcast(x){const s=mkSnap(x);conns.forEach((c,i)=>{if(i>0&&c&&c.open&&c._i!=null)try{c.send(s)}catch(e){}});render(s)}
 function hStart(){if(H.pl.length<2)return;ac();const pool=OS.cat?Q[OS.cat].map(q=>[...q,OS.cat]):Object.entries(Q).flatMap(([c,l])=>l.map(q=>[...q,c]));
 H.qs=sh(pool).slice(0,60);H.i=-1;H.q=null;H.ops=null;H.who=-1;H.pl.forEach(p=>{p.sc=0;p.lock=p.on?0:1});H.ph="count";let n=3;bcast({cd:n});
@@ -425,8 +425,9 @@ A.innerHTML=`<div class="og"><div class="sb">${sb}</div><div class="mid ${bomb?"
 if(s.ph==="reveal"&&s.fx==="ok")burst(col(s.who)[0]);
 if(s.ph==="open"||s.ph==="answer")lt=setInterval(()=>{const e=(performance.now()-loc.t0)/1000,r=Math.max(0,loc.rem-e);
 if(s.ph==="open"){const w=r/loc.F*100,f=$("fu");if(f){f.style.width=w+"%";f.style.backgroundPosition=(100-w)+"% 0"}const se=$("se");if(se)se.textContent=Math.ceil(r);const c=Math.ceil(r);if(r<=4&&c!==loc.last){loc.last=c;sTick()}}
-else{const g=$("rg");if(g)g.style.width=(r/6*100)+"%";const f=$("fu");if(f)f.style.width=Math.max(0,(snap.fuseKeep||100))+"%"}},100)}
+else{const g=$("rg");if(g)g.style.width=(r/6*100)+"%";const f=$("fu");if(f)f.style.width=Math.max(0,snap.fz/loc.F*100)+"%"}},100)}
 function leave(){reset();home()}
 home();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")&&location.hostname!=="localhost")navigator.serviceWorker.register("sw.js").catch(()=>{});
+function burst(c){const a=A.getBoundingClientRect();for(let i=0;i<22;i++){const p=document.createElement("span");p.className="p";p.style.background=i%2?c:"#ffd23f";p.style.left=(a.width/2)+"px";p.style.top=(a.height/2)+"px";p.style.setProperty("--x",(Math.random()*340-170)+"px");p.style.setProperty("--y",(Math.random()*340-170)+"px");A.appendChild(p);setTimeout(()=>p.remove(),1000)}}
 </script></body></html>

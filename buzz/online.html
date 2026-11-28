@@ -76,8 +76,8 @@ button{font:inherit;border:0;color:#fff;cursor:pointer;transition:transform .1s}
 .lpi{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:16px;background:rgba(255,255,255,.1);border:3px solid var(--c);font-size:14px;font-weight:800;animation:in .3s both}
 .lpi svg{width:52px;height:52px}.lpi.me{background:rgba(255,255,255,.22)}.lpi b{font-size:12px;color:#ffd23f}
 .og{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 8px calc(env(safe-area-inset-bottom) + 8px)}
-.sb{display:flex;gap:5px;justify-content:center}
-.sbi{flex:1;max-width:92px;display:flex;flex-direction:column;align-items:center;padding:4px 2px;border-radius:14px;background:var(--c);color:var(--t);font-weight:900;font-size:12px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.22);transition:opacity .2s,transform .2s;overflow:hidden}
+.sb{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;max-height:27vh;overflow-y:auto;flex:none}
+.sbi{flex:1 1 60px;max-width:92px;display:flex;flex-direction:column;align-items:center;padding:4px 2px;border-radius:14px;background:var(--c);color:var(--t);font-weight:900;font-size:12px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.22);transition:opacity .2s,transform .2s;overflow:hidden}
 .sbi svg{width:30px;height:30px}.sbi span.n{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sbi span.s{font-size:20px;line-height:1}
 .sbi.lock{filter:grayscale(1) brightness(.55)}.sbi.hot{transform:scale(1.1);box-shadow:0 0 0 3px #fff}.sbi.gone{opacity:.2}.sbi.meb{outline:2px dashed #fff;outline-offset:1px}
 .bz{flex:1;border-radius:30px;background:var(--c);color:var(--t);font-size:44px;font-weight:900;box-shadow:inset 0 -14px 0 rgba(0,0,0,.25),0 8px 24px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;touch-action:none}
@@ -363,7 +363,7 @@ c.on("data",gMsg);c.on("close",()=>{if(!closing){clearInterval(lt);A.innerHTML=`
 p.on("error",e=>{if(e.type==="peer-unavailable")err("الغرفة مش موجودة. اتأكد من الكود");else netErr(e)})}
 function gMsg(d){if(d.t==="you")me=d.i;else if(d.t==="st")render(d);else if(d.t==="full"){err("الغرفة مليانة أو اللعبة بدأت");reset()}}
 /* host */
-function hostMsg(c,d){if(d.t==="hi"){if(H.ph!=="lobby"||H.pl.length>=6){c.send({t:"full"});setTimeout(()=>c.close(),400);return}
+function hostMsg(c,d){if(d.t==="hi"){if(H.ph!=="lobby"){c.send({t:"full"});setTimeout(()=>c.close(),400);return}
 const i=H.pl.length;H.pl.push({n:String(d.n||"").slice(0,12)||"لاعب",av:(+d.av||0)%AV.length,sc:0,lock:0,on:1});conns[i]=c;c._i=i;c.send({t:"you",i});bcast();return}
 if(c._i==null)return;if(d.t==="buzz")hBuzz(c._i);else if(d.t==="ans")hAns(c._i,d.j)}
 function dropConn(c){if(c._i==null||!H)return;const i=c._i;c._i=null;
@@ -402,7 +402,7 @@ const col=k=>COLS[k%COLS.length];
 if(s.ph==="lobby"){const meP=s.pl[me]||s.pl[0];
 A.innerHTML=`<div class="screen"><div class="sub" style="margin-top:8px">كود الغرفة</div><div class="code">${s.code}</div>
 <div class="rowc"><button class="sm" id="shb" onclick="share()">📤 ابعت الدعوة</button><button class="sm" onclick="leave()">🚪 خروج</button></div>
-<div class="lab">اللاعبين (${s.pl.length}/6)</div><div class="lp">${s.pl.map((p,k)=>`<div class="lpi ${k===me?"me":""}" style="--c:${col(k)[0]}">${avatar(p.av)}<span>${esc(p.n)}</span>${k===0?"<b>👑 صاحب الغرفة</b>":""}</div>`).join("")}</div>
+<div class="lab">اللاعبين (${s.pl.length})</div><div class="lp">${s.pl.map((p,k)=>`<div class="lpi ${k===me?"me":""}" style="--c:${col(k)[0]}">${avatar(p.av)}<span>${esc(p.n)}</span>${k===0?"<b>👑 صاحب الغرفة</b>":""}</div>`).join("")}</div>
 ${isHost?`<div class="lab">اللي يوصل 10 نقط الأول يكسب 🏁</div>
 <div class="lab">القسم</div><div class="chips"><button class="${OS.cat?"":"on"}" onclick="setCfg('cat',null)">🎲 كل حاجة</button>${Object.keys(Q).map(c=>`<button class="${OS.cat==c?"on":""}" onclick="setCfg('cat','${c}')">${c}</button>`).join("")}</div>
 <button class="go" ${s.pl.length<2?'disabled style="opacity:.5;animation:none"':""} onclick="hStart()">${s.pl.length<2?"مستني لاعب تاني...":"ابدأ اللعب 💣"}</button>`

@@ -285,6 +285,7 @@ const Q={
 ["ما رمز الماء الكيميائي؟","H2O","CO2","O2","NaCl"],
 ["ما سرعة الضوء تقريبًا؟","300 ألف كم/ث","3 آلاف كم/ث","30 ألف كم/ث","3 ملايين كم/ث"],
 ["أي شركة تصنع نظام أندرويد؟","جوجل","آبل","سامسونج","مايكروسوفت"]]};
+
 const CH=["قل اسم 5 حيوانات في 10 ثوانٍ!","قلّد صوت حيوان وخلي صاحبك يخمّنه","اذكر 3 دول عربية بدون تفكير","قل «سبحان الله» 10 مرات بسرعة","احكِ نكتة لأي حد جنبك","اذكر 5 أكلات مصرية في 10 ثوانٍ","اعمل 10 ضغطات (تمارين) الآن","ارسم قطة في 15 ثانية","قل «قطة قططت قط» 3 مرات بسرعة","اذكر 5 لاعبي كورة في 10 ثوانٍ","اذكر 5 أفلام مصرية في 10 ثوانٍ","غنّي أول بيت من أغنية تحبها","قف على رجل واحدة لمدة 15 ثانية","اذكر 5 محافظات مصرية في 8 ثوانٍ"];
 const $=s=>document.getElementById(s),A=$("app");
 const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -304,6 +305,7 @@ const tot=Object.values(Q).reduce((a,l)=>a+l.length,0);
 A.innerHTML=`<div class="screen"><div class="logo">؟</div><h1>أسئلة وتحديات</h1><div class="sub">${tot} سؤال في ${Object.keys(Q).length} أقسام 🔥</div>
 <div class="stats"><div class="stat"><b>${best()}</b><span>🏆 أعلى نتيجة</span></div><div class="stat"><b>${store.get("games",0)}</b><span>🎮 ألعاب</span></div><div class="stat"><b>${store.get("bs",0)}</b><span>🔥 أطول سلسلة</span></div></div>
 <button class="play" onclick="start(null)">🎲 العب (كل حاجة)</button>
+<a class="play" href="buzz/index.html" style="display:block;text-align:center;text-decoration:none;margin-top:10px;background:linear-gradient(135deg,#ff3d6e,#ff9a3d)">💣 الأسرع يجاوب (٢-٤ لاعبين)</a>
 <div class="grid">${Object.keys(Q).map(c=>`<button class="cat" onclick="start('${c}')">${c}<small>${Q[c].length} سؤال</small></button>`).join("")}</div>
 <div class="mini"><button onclick="toggleSnd()">${snd?"🔊 الصوت شغال":"🔇 الصوت مقفول"}</button>${standalone()?"":`<button id="inst" class="install" style="${deferred?"":"display:block"}" onclick="install()">📲 ثبّت اللعبة</button>`}</div>
 <div class="note">جاوب صح، اجمع نقاط، وخلّص التحديات!</div></div>`}

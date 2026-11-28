@@ -823,7 +823,7 @@ const pool=cat?Q[cat].map(q=>[...q,cat]):Object.entries(Q).flatMap(([c,l])=>l.ma
 S={qs:sh(pool).slice(0,24),i:0,score:0,lives:3,streak:0,maxs:0,right:0,fifty:1,t:null,cat};next()}
 function next(){clearInterval(S.t);
 if(S.lives<=0||S.i>=S.qs.length)return end();
-if(S.i>0&&S.i%5==0&&!S.didCh){S.didCh=1;return challenge()}S.didCh=0;
+
 const q=S.qs[S.i],ops=sh([q[1],q[2],q[3],q[4]].map((t,k)=>[t,k===0]));
 S.cur={ops,done:0};S.time=S.total=20;
 A.innerHTML=`<div class="screen"><div class="top"><span class="pill">⭐ ${S.score}</span><span class="pill">${"❤️".repeat(S.lives)}${"🖤".repeat(3-S.lives)}</span><span class="pill">🔥 ${S.streak}</span></div>

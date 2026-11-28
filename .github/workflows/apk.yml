@@ -27,6 +27,7 @@ jobs:
           npx cap sync android
       - name: App icons
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
           base64 -d icon512.b64 > icon512.png
           R=android/app/src/main/res
           rm -rf $R/mipmap-anydpi-v26
